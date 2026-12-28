@@ -39,15 +39,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Reset progress
 function resetProgress() {
-    if (confirm('Are you sure you want to reset your progress? This cannot be undone!')) {
-        gameState.level = 1;
-        gameState.points = 0;
-        gameState.questionsAnswered = 0;
-        localStorage.removeItem(STORAGE_KEY);
-        updateDisplay();
-        document.getElementById('sessionSelectPopup').classList.remove('show');
-        selectSessionLength(5);
-    }
+    gameState.level = 1;
+    gameState.points = 0;
+    gameState.questionsAnswered = 0;
+    localStorage.removeItem(STORAGE_KEY);
+    updateDisplay();
+    document.getElementById('sessionSelectPopup').classList.remove('show');
+    selectSessionLength(5);
 }
 
 // Select session length
