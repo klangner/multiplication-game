@@ -181,7 +181,7 @@ function selectAnswer(answer, buttonElement) {
             levelUp();
         } else {
             // Show positive feedback
-            document.getElementById('horseMessage').textContent = '✅ Correct! Great job!';
+            document.getElementById('horseMessage').textContent = '✅ Dobrze! Świetna robota!';
             setTimeout(checkAndEndSession, 1500);
         }
     } else {
@@ -193,6 +193,7 @@ function selectAnswer(answer, buttonElement) {
 
 // Show correct answer
 function showCorrectAnswer() {
+    document.getElementById('popupQuestion').textContent = `${gameState.num1} × ${gameState.num2} =`;
     document.getElementById('popupAnswer').textContent = gameState.correctAnswer;
     document.getElementById('answerPopup').classList.add('show');
 }
@@ -275,7 +276,7 @@ function levelUp() {
     } else {
         // Max level reached
         document.getElementById('horseMessage').innerHTML = 
-            '🐴 <strong>YOU REACHED MAX LEVEL!</strong> 🐴<br>Congratulations!';
+            '🐴 <strong>OSIĄGNIĘTO MAKSYMALNY POZIOM!</strong> 🐴<br>Gratulacje!';
         
         setTimeout(checkAndEndSession, 2000);
     }
@@ -317,7 +318,7 @@ function startNewSession() {
 function stopGame() {
     document.getElementById('sessionPopup').classList.remove('show');
     document.getElementById('gameOverMessage').textContent = 
-        'Thanks for playing! You reached Level ' + gameState.level + '. Come back soon! 🐴';
+        'Dziękujemy za grę! Udało Ci się osiągnąć poziom ' + gameState.level + '. Wróć wkrótce! 🐴';
     document.getElementById('gameOverPopup').classList.add('show');
 }
 

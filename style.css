@@ -374,6 +374,11 @@ body {
     margin-bottom: 20px;
 }
 
+.popup-question {
+    font-size: 1.5em;
+    color: #555;
+}
+
 .popup-answer {
     font-size: 4em;
     font-weight: bold;

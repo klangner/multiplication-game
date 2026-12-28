@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>🐴 Multiplication Horses - Learning Game</title>
+    <title>🐴 Koniki uczą się mnożenia 🐴</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,17 +11,17 @@
         <!-- Header -->
         <div class="header">
             <div class="header-top">
-                <h1>🐴 Multiplication Horses 🐴</h1>
+                <h1>🐴 Tabliczka mnożenia 🐴</h1>
             </div>
             <div class="stats">
                 <div class="stat-item">
-                    <strong>Level:</strong> <span id="level">1</span>
+                    <strong>Poziom:</strong> <span id="level">1</span>
                 </div>
                 <div class="stat-item">
-                    <strong>Points:</strong> <span id="points">0</span>/<span id="pointsToLevelUp">6</span>
+                    <strong>Punkty:</strong> <span id="points">0</span>/<span id="pointsToLevelUp">5</span>
                 </div>
                 <div class="stat-item">
-                    <strong>Questions:</strong> <span id="questions">0</span>/<span id="totalQuestions">10</span>
+                    <strong>Pytania:</strong> <span id="questions">0</span>/<span id="totalQuestions">10</span>
                 </div>
             </div>
         </div>
@@ -58,19 +58,20 @@
         <!-- Answer Popup -->
         <div id="answerPopup" class="popup">
             <div class="popup-content">
-                <div class="popup-title">🐴 Correct Answer! 🐴</div>
+                <div class="popup-title">🐴 Niestety nie. Poprawna odpowiedź to: 🐴</div>
+                <div class="popup-question" id="popupQuestion">5 × 7 =</div>
                 <div class="popup-answer" id="popupAnswer">35</div>
-                <button class="popup-button" onclick="closePopup()">Next Question</button>
+                <button class="popup-button" onclick="closePopup()">Następne pytanie</button>
             </div>
         </div>
 
         <!-- Session Complete Popup -->
         <div id="sessionPopup" class="popup">
             <div class="popup-content">
-                <div class="popup-title">Session Complete!</div>
-                <div class="popup-message" id="popupMessage">Great job! Questions answered.</div>
+                <div class="popup-title">Koniec sesji!</div>
+                <div class="popup-message" id="popupMessage">Świetna robota! Udało Ci się odpowiedzieć na pytania.</div>
                 <div class="popup-buttons">
-                    <button class="popup-button" onclick="startNewSession()">Continue Playing</button>
+                    <button class="popup-button" onclick="startNewSession()">Graj dalej</button>
                 </div>
             </div>
         </div>
@@ -78,22 +79,22 @@
         <!-- Session Summary Popup -->
         <div id="summaryPopup" class="popup">
             <div class="popup-content">
-                <div class="popup-title">📊 Session Summary</div>
+                <div class="popup-title">📊 Podsumowanie sesji</div>
                 <div class="summary-stats">
                     <div class="summary-row">
-                        <span class="summary-label">Current Level:</span>
+                        <span class="summary-label">Aktualny poziom:</span>
                         <span class="summary-value" id="summaryLevel">1</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">✅ Correct Answers:</span>
+                        <span class="summary-label">✅ Poprawne odpowiedzi:</span>
                         <span class="summary-value" id="summaryCorrect">0</span>
                     </div>
                     <div class="summary-row">
-                        <span class="summary-label">❌ Incorrect Answers:</span>
+                        <span class="summary-label">❌ Niepoprawne odpowiedzi:</span>
                         <span class="summary-value" id="summaryIncorrect">0</span>
                     </div>
                 </div>
-                <button class="popup-button" onclick="startNewSession()">Continue Playing</button>
+                <button class="popup-button" onclick="startNewSession()">Graj dalej</button>
             </div>
         </div>
 
@@ -106,29 +107,29 @@
                 <div class="confetti"></div>
                 <div class="confetti"></div>
                 <div class="horse-celebration">🐴</div>
-                <div class="popup-title">🎉 LEVEL UP! 🎉</div>
+                <div class="popup-title">🎉 AWANS NA KOLEJNY POZIOM! 🎉</div>
                 <div class="level-display" id="levelUpNumber">2</div>
-                <div class="popup-message">Great job! Keep it up!</div>
-                <button class="popup-button" onclick="closeLevelUpPopup()">Continue</button>
+                <div class="popup-message">Świetna robota! Tak trzymaj!</div>
+                <button class="popup-button" onclick="closeLevelUpPopup()">Dalej</button>
             </div>
         </div>
 
         <!-- Game Over Popup -->
         <div id="gameOverPopup" class="popup">
             <div class="popup-content">
-                <div class="popup-title">Game Over!</div>
-                <div class="popup-message" id="gameOverMessage">Thanks for playing! You reached Level 5.</div>
-                <button class="popup-button" onclick="restartGame()">Play Again</button>
+                <div class="popup-title">Koniec gry!</div>
+                <div class="popup-message" id="gameOverMessage">Dziękujemy za grę! Udało Ci się osiągnąć poziom 5.</div>
+                <button class="popup-button" onclick="restartGame()">Zagraj ponownie</button>
             </div>
         </div>
 
         <!-- Start Game Popup -->
         <div id="startPopup" class="popup show">
             <div class="popup-content">
-                <div class="popup-title">🐴 Multiplication Horses 🐴</div>
-                <div class="popup-message">Learn multiplication table up to 100!<br><br>10 questions per session.<br>Try to level up! 🚀</div>
-                <button class="popup-button" onclick="startGame()">Start Game</button>
-                <button class="reset-btn" onclick="resetProgress()" title="Reset Progress" aria-label="Reset Progress">🔄</button>
+                <div class="popup-title">🐴 Koniki mnożą 🐴</div>
+                <div class="popup-message">Naucz się tabliczki mnożenia do 100!<br><br>10 pytań w każdej sesji.<br>Spróbuj awansować! 🚀</div>
+                <button class="popup-button" onclick="startGame()">Rozpocznij grę</button>
+                <button class="reset-btn" onclick="resetProgress()" title="Resetuj postęp" aria-label="Resetuj postęp">🔄</button>
             </div>
         </div>
     </div>
