@@ -92,6 +92,12 @@ function generateWrongAnswers(correctAnswer, count = 3) {
 
 // Generate new question
 function generateNewQuestion() {
+    // Check if session is complete before generating
+    if (gameState.questionsAnswered >= gameState.totalQuestions) {
+        endSession();
+        return;
+    }
+    
     gameState.isWaitingForAnswer = true;
     gameState.selectedAnswer = null;
     gameState.timeRemaining = gameState.answerTime;
@@ -173,7 +179,7 @@ function selectAnswer(answer, buttonElement) {
         } else {
             // Show positive feedback
             document.getElementById('horseMessage').textContent = '✅ Correct! Great job!';
-            setTimeout(generateNewQuestion, 1500);
+            setTimeout(checkAndEndSession, 1500);
         }
     } else {
         // Wrong answer
@@ -188,6 +194,15 @@ function showCorrectAnswer() {
     document.getElementById('answerPopup').classList.add('show');
 }
 
+// Check if session is complete and handle accordingly
+function checkAndEndSession() {
+    if (gameState.questionsAnswered >= gameState.totalQuestions) {
+        endSession();
+    } else {
+        generateNewQuestion();
+    }
+}
+
 // Close popup and continue
 function closePopup() {
     document.getElementById('answerPopup').classList.remove('show');
@@ -196,12 +211,7 @@ function closePopup() {
     gameState.points = 0;
     updateDisplay();
     
-    // Check if session is complete
-    if (gameState.questionsAnswered >= gameState.totalQuestions) {
-        endSession();
-    } else {
-        generateNewQuestion();
-    }
+    checkAndEndSession();
 }
 
 // Start countdown timer
@@ -260,13 +270,13 @@ function levelUp() {
         document.getElementById('horseMessage').innerHTML = 
             '🐴 <strong>LEVEL UP!</strong> 🐴<br>You reached level ' + gameState.level + '!';
         
-        setTimeout(generateNewQuestion, 2000);
+        setTimeout(checkAndEndSession, 2000);
     } else {
         // Max level reached
         document.getElementById('horseMessage').innerHTML = 
             '🐴 <strong>YOU REACHED MAX LEVEL!</strong> 🐴<br>Congratulations!';
         
-        setTimeout(generateNewQuestion, 2000);
+        setTimeout(checkAndEndSession, 2000);
     }
 }
 
@@ -310,5 +320,6 @@ function restartGame() {
 function updateDisplay() {
     document.getElementById('level').textContent = gameState.level;
     document.getElementById('points').textContent = gameState.points;
-    document.getElementById('questions').textContent = gameState.questionsAnswered;
+    const displayQuestion = Math.min(gameState.questionsAnswered + 1, gameState.totalQuestions);
+    document.getElementById('questions').textContent = displayQuestion;
 }
