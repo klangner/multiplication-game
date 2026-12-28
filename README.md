@@ -15,7 +15,7 @@ A fun, interactive educational game to help learn multiplication tables up to 10
 
 - **Points & Leveling System**:
   - 1 point per correct answer
-  - 5 points = Level up! 🐴
+  - Required points to level up = 5 + current level (6 at Level 1) 🐴
   - Wrong answers reset points to 0
 
 - **10-Second Timer**: Race against the clock! (No progress bar)
@@ -36,7 +36,7 @@ A fun, interactive educational game to help learn multiplication tables up to 10
 2. **Choose** 5 or 10 questions for your session
 3. **See** a multiplication problem: "5 × 7 = ?"
 4. **Pick** the correct answer from 4 options
-5. **Get 5 correct answers** to level up! 🐴
+5. **Get 5 + your current level consecutive correct answers** to level up! 🐴
 6. **After session ends**, choose to continue or stop
 7. **Reach Level 10** to win! 🏆
 
@@ -45,7 +45,7 @@ A fun, interactive educational game to help learn multiplication tables up to 10
 - You have **10 seconds** to answer each question
 - **Correct answer** = +1 point
 - **Wrong answer** = Points reset to 0, correct answer shown
-- **5 consecutive correct** = Level up with reward!
+- **5 + current level consecutive correct** = Level up with reward!
 - **10 questions** = Session complete
 - **Continue or Stop** = Decide after each session
 - **Max 10 levels**
@@ -99,7 +99,7 @@ Edit `script.js` to change game settings:
 ```javascript
 // Game configuration
 gameState.totalQuestions = 5;      // Questions per session
-gameState.pointsToLevelUp = 5;     // Points to level up
+const POINTS_TO_LEVEL_UP = 5;      // Added to the current level
 gameState.answerTime = 5;          // Seconds per question
 gameState.maxLevels = 10;          // Maximum levels
 ```

@@ -1,11 +1,13 @@
+const QUESTIONS_PER_SESSION = 10;
+const POINTS_TO_LEVEL_UP = 4;
+
 // Game State
 const gameState = {
     level: 1,
     points: 0,
     questionsAnswered: 0,
-    totalQuestions: 10,
+    totalQuestions: QUESTIONS_PER_SESSION,
     maxLevels: 10,
-    pointsToLevelUp: 5,
     answerTime: 10,
     
     num1: 0,
@@ -36,6 +38,8 @@ document.addEventListener('DOMContentLoaded', function() {
         gameState.level = parseInt(savedLevel);
     }
     
+    updateDisplay();
+
     // Show start popup
     document.getElementById('startPopup').classList.add('show');
 });
@@ -54,12 +58,11 @@ function resetProgress() {
     gameState.questionsAnswered = 0;
     localStorage.removeItem(STORAGE_KEY);
     updateDisplay();
-    generateNewQuestion();
 }
 
-// Select session length (now always 7)
+// Select session length (now always QUESTIONS_PER_SESSION)
 function selectSessionLength(length) {
-    gameState.totalQuestions = 7;
+    gameState.totalQuestions = QUESTIONS_PER_SESSION;
     updateDisplay();
     generateNewQuestion();
 }
@@ -174,7 +177,7 @@ function selectAnswer(answer, buttonElement) {
         gameState.points++;
         updateDisplay();
         
-        if (gameState.points >= gameState.pointsToLevelUp) {
+        if (gameState.points >= getPointsToLevelUp()) {
             levelUp();
         } else {
             // Show positive feedback
@@ -278,6 +281,10 @@ function levelUp() {
     }
 }
 
+function getPointsToLevelUp() {
+    return POINTS_TO_LEVEL_UP + gameState.level;
+}
+
 // Close level up popup and continue
 function closeLevelUpPopup() {
     document.getElementById('levelUpPopup').classList.remove('show');
@@ -327,6 +334,8 @@ function restartGame() {
 function updateDisplay() {
     document.getElementById('level').textContent = gameState.level;
     document.getElementById('points').textContent = gameState.points;
+    document.getElementById('pointsToLevelUp').textContent = getPointsToLevelUp();
     const displayQuestion = Math.min(gameState.questionsAnswered + 1, gameState.totalQuestions);
     document.getElementById('questions').textContent = displayQuestion;
+    document.getElementById('totalQuestions').textContent = gameState.totalQuestions;
 }
