@@ -10,7 +10,10 @@
     <div class="container">
         <!-- Header -->
         <div class="header">
-            <h1>🐴 Multiplication Horses 🐴</h1>
+            <div class="header-top">
+                <h1>🐴 Multiplication Horses 🐴</h1>
+                <button class="reset-btn" onclick="resetProgress()" title="Reset Progress">🔄</button>
+            </div>
             <div class="stats">
                 <div class="stat-item">
                     <strong>Level:</strong> <span id="level">1</span>
@@ -19,7 +22,7 @@
                     <strong>Points:</strong> <span id="points">0</span>/5
                 </div>
                 <div class="stat-item">
-                    <strong>Questions:</strong> <span id="questions">0</span>/<span id="totalQuestionsDisplay">5</span>
+                    <strong>Questions:</strong> <span id="questions">0</span>/7
                 </div>
             </div>
         </div>
@@ -79,19 +82,6 @@
                 <div class="popup-title">Game Over!</div>
                 <div class="popup-message" id="gameOverMessage">Thanks for playing! You reached Level 5.</div>
                 <button class="popup-button" onclick="restartGame()">Play Again</button>
-            </div>
-        </div>
-
-        <!-- Session Selection Popup -->
-        <div id="sessionSelectPopup" class="popup">
-            <div class="popup-content">
-                <div class="popup-title">Choose Session Length</div>
-                <div class="popup-message">How many questions do you want to answer?</div>
-                <div class="popup-buttons">
-                    <button class="popup-button" onclick="selectSessionLength(5)">5 Questions</button>
-                    <button class="popup-button" onclick="selectSessionLength(10)">10 Questions</button>
-                </div>
-                <button class="popup-button reset" onclick="resetProgress()">Reset Progress</button>
             </div>
         </div>
     </div>

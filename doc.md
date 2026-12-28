@@ -1,5 +1,5 @@
 Game for learning multiplication table for up to 100.
-Game is played in sessions. Each sessions consists of 5, 10 questions. 
+Game is played in sessions. Each sessions consists of 7 questions. 
 After sessions ends ask user if she wants to contiune or stops.
 Each question shows 2 digits and ask for multiplication of them.
 then wait some time (10 seconds) for user to enter correct answer.

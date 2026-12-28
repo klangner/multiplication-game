@@ -3,7 +3,7 @@ const gameState = {
     level: 1,
     points: 0,
     questionsAnswered: 0,
-    totalQuestions: 5,
+    totalQuestions: 7,
     maxLevels: 10,
     pointsToLevelUp: 5,
     answerTime: 10,
@@ -33,8 +33,9 @@ document.addEventListener('DOMContentLoaded', function() {
         gameState.level = parseInt(savedLevel);
     }
     
-    // Show session selection popup
-    document.getElementById('sessionSelectPopup').classList.add('show');
+    // Start game immediately with 7 questions
+    updateDisplay();
+    generateNewQuestion();
 });
 
 // Reset progress
@@ -44,15 +45,12 @@ function resetProgress() {
     gameState.questionsAnswered = 0;
     localStorage.removeItem(STORAGE_KEY);
     updateDisplay();
-    document.getElementById('sessionSelectPopup').classList.remove('show');
-    selectSessionLength(5);
+    generateNewQuestion();
 }
 
-// Select session length
+// Select session length (now always 7)
 function selectSessionLength(length) {
-    gameState.totalQuestions = length;
-    document.getElementById('sessionSelectPopup').classList.remove('show');
-    document.getElementById('totalQuestionsDisplay').textContent = length;
+    gameState.totalQuestions = 7;
     updateDisplay();
     generateNewQuestion();
 }
@@ -274,7 +272,7 @@ function startNewSession() {
     gameState.questionsAnswered = 0;
     gameState.points = 0;
     updateDisplay();
-    document.getElementById('sessionSelectPopup').classList.add('show');
+    generateNewQuestion();
 }
 
 // Stop game
@@ -291,7 +289,7 @@ function restartGame() {
     gameState.questionsAnswered = 0;
     gameState.points = 0;
     updateDisplay();
-    document.getElementById('sessionSelectPopup').classList.add('show');
+    generateNewQuestion();
 }
 
 // Update display
