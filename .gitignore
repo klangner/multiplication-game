@@ -1,0 +1,28 @@
+# Node modules (if used)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# OS-specific files
+Thumbs.db
+.DS_Store
+
+# Local development files
+*.local
+*.env.local
+
+# Build and dist directories (if any)
+dist/
+build/
+
+# Browser storage and cache
+*.cache
+.cache/

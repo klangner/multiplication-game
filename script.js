@@ -1,0 +1,304 @@
+// Game State
+const gameState = {
+    level: 1,
+    points: 0,
+    questionsAnswered: 0,
+    totalQuestions: 5,
+    maxLevels: 10,
+    pointsToLevelUp: 5,
+    answerTime: 10,
+    
+    num1: 0,
+    num2: 0,
+    correctAnswer: 0,
+    isWaitingForAnswer: true,
+    
+    timerInterval: null,
+    timeRemaining: 10,
+    
+    answerOptions: [],
+    selectedAnswer: null
+};
+
+// LocalStorage key
+const STORAGE_KEY = 'multiplicationHorsesLevel';
+
+// Initialize the game
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Game initialized');
+    
+    // Load saved level from browser storage
+    const savedLevel = localStorage.getItem(STORAGE_KEY);
+    if (savedLevel) {
+        gameState.level = parseInt(savedLevel);
+    }
+    
+    // Show session selection popup
+    document.getElementById('sessionSelectPopup').classList.add('show');
+});
+
+// Reset progress
+function resetProgress() {
+    if (confirm('Are you sure you want to reset your progress? This cannot be undone!')) {
+        gameState.level = 1;
+        gameState.points = 0;
+        gameState.questionsAnswered = 0;
+        localStorage.removeItem(STORAGE_KEY);
+        updateDisplay();
+        document.getElementById('sessionSelectPopup').classList.remove('show');
+        selectSessionLength(5);
+    }
+}
+
+// Select session length
+function selectSessionLength(length) {
+    gameState.totalQuestions = length;
+    document.getElementById('sessionSelectPopup').classList.remove('show');
+    document.getElementById('totalQuestionsDisplay').textContent = length;
+    updateDisplay();
+    generateNewQuestion();
+}
+
+// Get max number for current level
+function getMaxNumberForLevel(level) {
+    // Level 1: up to 2
+    // Level 2: up to 3
+    // ...
+    // Level 10: up to 11
+    return level + 1;
+}
+
+// Generate random wrong answers
+function generateWrongAnswers(correctAnswer, count = 3) {
+    const wrongAnswers = new Set();
+    
+    while (wrongAnswers.size < count) {
+        // Generate a number within a reasonable range
+        const offset = Math.floor(Math.random() * 20) - 10; // -10 to +10 range
+        const wrongAnswer = correctAnswer + offset;
+        
+        if (wrongAnswer > 0 && wrongAnswer !== correctAnswer) {
+            wrongAnswers.add(wrongAnswer);
+        }
+    }
+    
+    return Array.from(wrongAnswers);
+}
+
+// Generate new question
+function generateNewQuestion() {
+    gameState.isWaitingForAnswer = true;
+    gameState.selectedAnswer = null;
+    gameState.timeRemaining = gameState.answerTime;
+    
+    const maxProduct = gameState.level * 10;
+    
+    // Generate numbers where product is less than level * 10
+    let num1, num2;
+    do {
+        num1 = Math.floor(Math.random() * 9) + 1;  // 1 to 9
+        num2 = Math.floor(Math.random() * 9) + 1;  // 1 to 9
+    } while (num1 * num2 >= maxProduct);
+    
+    gameState.num1 = num1;
+    gameState.num2 = num2;
+    gameState.correctAnswer = gameState.num1 * gameState.num2;
+    
+    // Display the question
+    document.getElementById('num1').textContent = gameState.num1;
+    document.getElementById('num2').textContent = gameState.num2;
+    document.getElementById('horseMessage').textContent = '';
+    
+    // Generate answer options
+    const wrongAnswers = generateWrongAnswers(gameState.correctAnswer, 3);
+    gameState.answerOptions = [gameState.correctAnswer, ...wrongAnswers];
+    
+    // Shuffle options
+    gameState.answerOptions.sort(() => Math.random() - 0.5);
+    
+    // Display answer options
+    displayAnswerOptions();
+    
+    // Start timer
+    startTimer();
+}
+
+// Display answer options as buttons
+function displayAnswerOptions() {
+    const container = document.getElementById('answerOptions');
+    container.innerHTML = '';
+    
+    gameState.answerOptions.forEach((answer, index) => {
+        const button = document.createElement('button');
+        button.className = 'answer-option';
+        button.textContent = answer;
+        button.onclick = () => selectAnswer(answer, button);
+        button.dataset.index = index;
+        container.appendChild(button);
+    });
+}
+
+// Select an answer
+function selectAnswer(answer, buttonElement) {
+    if (!gameState.isWaitingForAnswer) {
+        return;
+    }
+    
+    gameState.isWaitingForAnswer = false;
+    clearInterval(gameState.timerInterval);
+    gameState.selectedAnswer = answer;
+    
+    // Highlight selected answer
+    document.querySelectorAll('.answer-option').forEach(btn => {
+        btn.classList.remove('selected');
+        btn.disabled = true;
+    });
+    buttonElement.classList.add('selected');
+    
+    gameState.questionsAnswered++;
+    
+    if (answer === gameState.correctAnswer) {
+        // Correct answer!
+        gameState.points++;
+        updateDisplay();
+        
+        if (gameState.points >= gameState.pointsToLevelUp) {
+            levelUp();
+        } else {
+            // Show positive feedback
+            document.getElementById('horseMessage').textContent = '✅ Correct! Great job!';
+            setTimeout(generateNewQuestion, 1500);
+        }
+    } else {
+        // Wrong answer
+        showCorrectAnswer();
+    }
+}
+
+// Show correct answer
+function showCorrectAnswer() {
+    document.getElementById('popupAnswer').textContent = gameState.correctAnswer;
+    document.getElementById('answerPopup').classList.add('show');
+}
+
+// Close popup and continue
+function closePopup() {
+    document.getElementById('answerPopup').classList.remove('show');
+    
+    // Reset points on wrong answer
+    gameState.points = 0;
+    updateDisplay();
+    
+    // Check if session is complete
+    if (gameState.questionsAnswered >= gameState.totalQuestions) {
+        endSession();
+    } else {
+        generateNewQuestion();
+    }
+}
+
+// Start countdown timer
+function startTimer() {
+    // Clear any existing timer
+    if (gameState.timerInterval) {
+        clearInterval(gameState.timerInterval);
+    }
+    
+    gameState.timeRemaining = gameState.answerTime;
+    updateTimerDisplay();
+    
+    gameState.timerInterval = setInterval(function() {
+        gameState.timeRemaining -= 1;
+        updateTimerDisplay();
+        
+        if (gameState.timeRemaining <= 0) {
+            clearInterval(gameState.timerInterval);
+            if (gameState.isWaitingForAnswer) {
+                // Time's up, show correct answer
+                gameState.isWaitingForAnswer = false;
+                document.querySelectorAll('.answer-option').forEach(btn => {
+                    btn.disabled = true;
+                });
+                showCorrectAnswer();
+            }
+        }
+    }, 1000);
+}
+
+// Update timer display
+function updateTimerDisplay() {
+    const displayTime = Math.max(0, gameState.timeRemaining);
+    document.getElementById('timerText').textContent = displayTime;
+    
+    // Add warning class when time is low
+    const timerText = document.getElementById('timerText');
+    if (gameState.timeRemaining <= 3) {
+        timerText.classList.add('warning');
+    } else {
+        timerText.classList.remove('warning');
+    }
+}
+
+// Level up
+function levelUp() {
+    if (gameState.level < gameState.maxLevels) {
+        gameState.level++;
+        gameState.points = 0;
+        updateDisplay();
+        
+        // Save level to browser storage
+        localStorage.setItem(STORAGE_KEY, gameState.level.toString());
+        
+        // Show level up reward
+        document.getElementById('horseMessage').innerHTML = 
+            '🐴 <strong>LEVEL UP!</strong> 🐴<br>You reached level ' + gameState.level + '!';
+        
+        setTimeout(generateNewQuestion, 2000);
+    } else {
+        // Max level reached
+        document.getElementById('horseMessage').innerHTML = 
+            '🐴 <strong>YOU REACHED MAX LEVEL!</strong> 🐴<br>Congratulations!';
+        
+        setTimeout(generateNewQuestion, 2000);
+    }
+}
+
+// End session
+function endSession() {
+    document.getElementById('popupMessage').textContent = 
+        'Session Complete! ' + gameState.questionsAnswered + ' questions answered. Great job! 🐴';
+    document.getElementById('sessionPopup').classList.add('show');
+}
+
+// Start new session
+function startNewSession() {
+    document.getElementById('sessionPopup').classList.remove('show');
+    gameState.questionsAnswered = 0;
+    gameState.points = 0;
+    updateDisplay();
+    document.getElementById('sessionSelectPopup').classList.add('show');
+}
+
+// Stop game
+function stopGame() {
+    document.getElementById('sessionPopup').classList.remove('show');
+    document.getElementById('gameOverMessage').textContent = 
+        'Thanks for playing! You reached Level ' + gameState.level + '. Come back soon! 🐴';
+    document.getElementById('gameOverPopup').classList.add('show');
+}
+
+// Restart game
+function restartGame() {
+    document.getElementById('gameOverPopup').classList.remove('show');
+    gameState.questionsAnswered = 0;
+    gameState.points = 0;
+    updateDisplay();
+    document.getElementById('sessionSelectPopup').classList.add('show');
+}
+
+// Update display
+function updateDisplay() {
+    document.getElementById('level').textContent = gameState.level;
+    document.getElementById('points').textContent = gameState.points;
+    document.getElementById('questions').textContent = gameState.questionsAnswered;
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐴 Multiplication Horses - Learning Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🐴 Multiplication Horses 🐴</h1>
+            <div class="stats">
+                <div class="stat-item">
+                    <strong>Level:</strong> <span id="level">1</span>
+                </div>
+                <div class="stat-item">
+                    <strong>Points:</strong> <span id="points">0</span>/5
+                </div>
+                <div class="stat-item">
+                    <strong>Questions:</strong> <span id="questions">0</span>/<span id="totalQuestionsDisplay">5</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Content -->
+        <div class="game-content">
+            <!-- Question Display -->
+            <div class="question-display">
+                <div class="question-box">
+                    <div class="number" id="num1">5</div>
+                    <div class="operator">×</div>
+                    <div class="number" id="num2">7</div>
+                    <div class="operator">=</div>
+                    <div class="number question-mark">?</div>
+                </div>
+            </div>
+
+            <!-- Timer Display -->
+            <div class="timer-display">
+                <div class="timer-text" id="timerText">10</div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <div class="answer-options" id="answerOptions">
+                    <!-- Multiple choice options will be generated here -->
+                </div>
+            </div>
+
+            <!-- Horse Message -->
+            <div id="horseMessage" class="horse-message"></div>
+        </div>
+
+        <!-- Answer Popup -->
+        <div id="answerPopup" class="popup">
+            <div class="popup-content">
+                <div class="popup-title">🐴 Correct Answer! 🐴</div>
+                <div class="popup-answer" id="popupAnswer">35</div>
+                <button class="popup-button" onclick="closePopup()">Next Question</button>
+            </div>
+        </div>
+
+        <!-- Session Complete Popup -->
+        <div id="sessionPopup" class="popup">
+            <div class="popup-content">
+                <div class="popup-title">Session Complete!</div>
+                <div class="popup-message" id="popupMessage">Great job! Questions answered.</div>
+                <div class="popup-buttons">
+                    <button class="popup-button" onclick="startNewSession()">Continue Playing</button>
+                    <button class="popup-button secondary" onclick="stopGame()">Stop</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Over Popup -->
+        <div id="gameOverPopup" class="popup">
+            <div class="popup-content">
+                <div class="popup-title">Game Over!</div>
+                <div class="popup-message" id="gameOverMessage">Thanks for playing! You reached Level 5.</div>
+                <button class="popup-button" onclick="restartGame()">Play Again</button>
+            </div>
+        </div>
+
+        <!-- Session Selection Popup -->
+        <div id="sessionSelectPopup" class="popup">
+            <div class="popup-content">
+                <div class="popup-title">Choose Session Length</div>
+                <div class="popup-message">How many questions do you want to answer?</div>
+                <div class="popup-buttons">
+                    <button class="popup-button" onclick="selectSessionLength(5)">5 Questions</button>
+                    <button class="popup-button" onclick="selectSessionLength(10)">10 Questions</button>
+                </div>
+                <button class="popup-button reset" onclick="resetProgress()">Reset Progress</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

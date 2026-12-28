@@ -1,0 +1,1 @@
+* Add option to reset progress during start of the game. No need for confirmation on this action.
