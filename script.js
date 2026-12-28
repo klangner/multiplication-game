@@ -33,10 +33,16 @@ document.addEventListener('DOMContentLoaded', function() {
         gameState.level = parseInt(savedLevel);
     }
     
-    // Start game immediately with 7 questions
+    // Show start popup
+    document.getElementById('startPopup').classList.add('show');
+});
+
+// Start the game
+function startGame() {
+    document.getElementById('startPopup').classList.remove('show');
     updateDisplay();
     generateNewQuestion();
-});
+}
 
 // Reset progress
 function resetProgress() {
@@ -289,7 +295,7 @@ function restartGame() {
     gameState.questionsAnswered = 0;
     gameState.points = 0;
     updateDisplay();
-    generateNewQuestion();
+    document.getElementById('startPopup').classList.add('show');
 }
 
 // Update display
