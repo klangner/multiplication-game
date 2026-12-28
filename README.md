@@ -46,7 +46,7 @@ A fun, interactive educational game to help learn multiplication tables up to 10
 - **Correct answer** = +1 point
 - **Wrong answer** = Points reset to 0, correct answer shown
 - **5 consecutive correct** = Level up with reward!
-- **5 or 10 questions** = Session complete
+- **10 questions** = Session complete
 - **Continue or Stop** = Decide after each session
 - **Max 10 levels**
 

@@ -3,7 +3,7 @@ const gameState = {
     level: 1,
     points: 0,
     questionsAnswered: 0,
-    totalQuestions: 7,
+    totalQuestions: 10,
     maxLevels: 10,
     pointsToLevelUp: 5,
     answerTime: 10,
