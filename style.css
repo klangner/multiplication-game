@@ -314,6 +314,37 @@ body {
     background: #ff5252;
 }
 
+.summary-stats {
+    background: #f8f9ff;
+    border-radius: 10px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    font-size: 1.1em;
+    border-bottom: 1px solid #e0e0ff;
+}
+
+.summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-label {
+    font-weight: bold;
+    color: #333;
+}
+
+.summary-value {
+    font-weight: bold;
+    color: #667eea;
+    font-size: 1.3em;
+}
+
 .popup-buttons {
     display: flex;
     gap: 10px;

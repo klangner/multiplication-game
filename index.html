@@ -76,6 +76,28 @@
             </div>
         </div>
 
+        <!-- Session Summary Popup -->
+        <div id="summaryPopup" class="popup">
+            <div class="popup-content">
+                <div class="popup-title">📊 Session Summary</div>
+                <div class="summary-stats">
+                    <div class="summary-row">
+                        <span class="summary-label">Current Level:</span>
+                        <span class="summary-value" id="summaryLevel">1</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">✅ Correct Answers:</span>
+                        <span class="summary-value" id="summaryCorrect">0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="summary-label">❌ Incorrect Answers:</span>
+                        <span class="summary-value" id="summaryIncorrect">0</span>
+                    </div>
+                </div>
+                <button class="popup-button" onclick="startNewSession()">Continue Playing</button>
+            </div>
+        </div>
+
         <!-- Game Over Popup -->
         <div id="gameOverPopup" class="popup">
             <div class="popup-content">

@@ -17,7 +17,10 @@ const gameState = {
     timeRemaining: 10,
     
     answerOptions: [],
-    selectedAnswer: null
+    selectedAnswer: null,
+    
+    correctAnswers: 0,
+    incorrectAnswers: 0
 };
 
 // LocalStorage key
@@ -161,6 +164,7 @@ function selectAnswer(answer, buttonElement) {
     
     if (answer === gameState.correctAnswer) {
         // Correct answer!
+        gameState.correctAnswers++;
         gameState.points++;
         updateDisplay();
         
@@ -173,6 +177,7 @@ function selectAnswer(answer, buttonElement) {
         }
     } else {
         // Wrong answer
+        gameState.incorrectAnswers++;
         showCorrectAnswer();
     }
 }
@@ -267,16 +272,19 @@ function levelUp() {
 
 // End session
 function endSession() {
-    document.getElementById('popupMessage').textContent = 
-        'Session Complete! ' + gameState.questionsAnswered + ' questions answered. Great job! 🐴';
-    document.getElementById('sessionPopup').classList.add('show');
+    document.getElementById('summaryLevel').textContent = gameState.level;
+    document.getElementById('summaryCorrect').textContent = gameState.correctAnswers;
+    document.getElementById('summaryIncorrect').textContent = gameState.incorrectAnswers;
+    document.getElementById('summaryPopup').classList.add('show');
 }
 
 // Start new session
 function startNewSession() {
-    document.getElementById('sessionPopup').classList.remove('show');
+    document.getElementById('summaryPopup').classList.remove('show');
     gameState.questionsAnswered = 0;
     gameState.points = 0;
+    gameState.correctAnswers = 0;
+    gameState.incorrectAnswers = 0;
     updateDisplay();
     generateNewQuestion();
 }
