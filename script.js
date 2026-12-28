@@ -266,11 +266,9 @@ function levelUp() {
         // Save level to browser storage
         localStorage.setItem(STORAGE_KEY, gameState.level.toString());
         
-        // Show level up reward
-        document.getElementById('horseMessage').innerHTML = 
-            '🐴 <strong>LEVEL UP!</strong> 🐴<br>You reached level ' + gameState.level + '!';
-        
-        setTimeout(checkAndEndSession, 2000);
+        // Show level up celebration popup
+        document.getElementById('levelUpNumber').textContent = gameState.level;
+        document.getElementById('levelUpPopup').classList.add('show');
     } else {
         // Max level reached
         document.getElementById('horseMessage').innerHTML = 
@@ -278,6 +276,12 @@ function levelUp() {
         
         setTimeout(checkAndEndSession, 2000);
     }
+}
+
+// Close level up popup and continue
+function closeLevelUpPopup() {
+    document.getElementById('levelUpPopup').classList.remove('show');
+    checkAndEndSession();
 }
 
 // End session
