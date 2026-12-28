@@ -1,4 +1,4 @@
-const QUESTIONS_PER_SESSION = 10;
+const QUESTIONS_PER_SESSION = 25;
 const POINTS_TO_LEVEL_UP = 4;
 
 // Game State
@@ -6,7 +6,6 @@ const gameState = {
     level: 1,
     points: 0,
     questionsAnswered: 0,
-    totalQuestions: QUESTIONS_PER_SESSION,
     maxLevels: 10,
     answerTime: 10,
     
@@ -60,13 +59,6 @@ function resetProgress() {
     updateDisplay();
 }
 
-// Select session length (now always QUESTIONS_PER_SESSION)
-function selectSessionLength(length) {
-    gameState.totalQuestions = QUESTIONS_PER_SESSION;
-    updateDisplay();
-    generateNewQuestion();
-}
-
 // Get max number for current level
 function getMaxNumberForLevel(level) {
     // Level 1: up to 2
@@ -96,7 +88,7 @@ function generateWrongAnswers(correctAnswer, count = 3) {
 // Generate new question
 function generateNewQuestion() {
     // Check if session is complete before generating
-    if (gameState.questionsAnswered >= gameState.totalQuestions) {
+    if (gameState.questionsAnswered >= QUESTIONS_PER_SESSION) {
         endSession();
         return;
     }
@@ -200,7 +192,7 @@ function showCorrectAnswer() {
 
 // Check if session is complete and handle accordingly
 function checkAndEndSession() {
-    if (gameState.questionsAnswered >= gameState.totalQuestions) {
+    if (gameState.questionsAnswered >= QUESTIONS_PER_SESSION) {
         endSession();
     } else {
         generateNewQuestion();
@@ -336,7 +328,8 @@ function updateDisplay() {
     document.getElementById('level').textContent = gameState.level;
     document.getElementById('points').textContent = gameState.points;
     document.getElementById('pointsToLevelUp').textContent = getPointsToLevelUp();
-    const displayQuestion = Math.min(gameState.questionsAnswered + 1, gameState.totalQuestions);
+    const displayQuestion = Math.min(gameState.questionsAnswered + 1, QUESTIONS_PER_SESSION);
     document.getElementById('questions').textContent = displayQuestion;
-    document.getElementById('totalQuestions').textContent = gameState.totalQuestions;
+    document.getElementById('totalQuestions').textContent = QUESTIONS_PER_SESSION;
+    document.getElementById('questionsPerSession').textContent = QUESTIONS_PER_SESSION;
 }
