@@ -292,7 +292,10 @@ function endSession() {
 function startNewSession() {
     document.getElementById('summaryPopup').classList.remove('show');
     gameState.questionsAnswered = 0;
-    gameState.points = 0;
+    // Keep points between sessions, but remove 1 if possible
+    if (gameState.points > 0) {
+        gameState.points--;
+    }
     gameState.correctAnswers = 0;
     gameState.incorrectAnswers = 0;
     updateDisplay();
