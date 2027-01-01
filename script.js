@@ -98,13 +98,14 @@ function generateNewQuestion() {
     gameState.timeRemaining = gameState.answerTime;
     
     const maxProduct = gameState.level * 10;
+    const minProduct = Math.max(2, maxProduct - 30);
     
-    // Generate numbers where product is less than level * 10
+    // Keep questions within roughly the current and previous two level bands.
     let num1, num2;
     do {
         num1 = Math.floor(Math.random() * 9) + 1;  // 1 to 9
         num2 = Math.floor(Math.random() * 9) + 1;  // 1 to 9
-    } while (num1 * num2 >= maxProduct);
+    } while (num1 * num2 < minProduct || num1 * num2 >= maxProduct);
     
     gameState.num1 = num1;
     gameState.num2 = num2;
