@@ -204,8 +204,8 @@ function checkAndEndSession() {
 function closePopup() {
     document.getElementById('answerPopup').classList.remove('show');
     
-    // Reset points on wrong answer
-    gameState.points = 0;
+    // Keep half of the points after a wrong answer or timeout.
+    gameState.points = Math.floor(gameState.points / 2);
     updateDisplay();
     
     checkAndEndSession();
@@ -233,6 +233,8 @@ function startTimer() {
                 document.querySelectorAll('.answer-option').forEach(btn => {
                     btn.disabled = true;
                 });
+                gameState.questionsAnswered++;
+                gameState.incorrectAnswers++;
                 showCorrectAnswer();
             }
         }

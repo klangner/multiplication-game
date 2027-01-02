@@ -44,7 +44,7 @@ A fun, interactive educational game to help learn multiplication tables up to 10
 
 - You have **10 seconds** to answer each question
 - **Correct answer** = +1 point
-- **Wrong answer** = Points reset to 0, correct answer shown
+- **Wrong answer or timeout** = Lose half of your points (rounded down), correct answer shown
 - **5 + current level consecutive correct** = Level up with reward!
 - **10 questions** = Session complete
 - **Continue or Stop** = Decide after each session
